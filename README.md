@@ -6,7 +6,7 @@ Robot silahsızdır. Şüpheli mayın, kimyasal veya biyolojik noktayı yalnızc
 
 ![Barış RB V43](robot_3b/gorunum.png)
 
-> **Prototip taslağıdır, üretime hazır değildir.** Hiçbir parçası üretilip denenmedi. İşaretsiz alan güvenli demek değildir; robot mayınları kaçırabilir ve yaklaşık 156 kg ağırlığıyla mayını patlatabilir.
+> **Prototip taslağıdır, üretime hazır değildir.** Hiçbir parçası üretilip denenmedi. İşaretsiz alan güvenli demek değildir; robot mayınları kaçırabilir ve yaklaşık 162,5 kg ağırlığıyla mayını patlatabilir.
 
 ## Lisans
 
@@ -20,7 +20,7 @@ Görseller 3B tasarım modelinden alındı. Robot henüz üretilmedi.
 
 <img src="web/gorseller/adim-tasi.jpg" width="420" alt="Taşı">
 
-Kanatlar ve sensör kolu katlanır. Yaklaşık 156 kg olan robot araca rampayla çıkar.
+Kanatlar ve sensör kolu katlanır. Yaklaşık 162,5 kg olan robot araca rampayla çıkar.
 
 ### 2. Şarj ol
 
@@ -65,9 +65,12 @@ Güneş panelleri açık, sensör başlığı zemine inik.
 | 5 | Ön acil durdurma | Robotu elle durdurmak içindir. |
 | 6 | Gama sensörü | Doz hızını zemine yakın ölçer. |
 | 7 | Gaz sensörü | Kimyasal kalıntı şüphesi için havayı yoklar, parçacıkları sayar. |
-| 8 | Metal algılama bobinleri | 860 mm genişlikte, paletlerden geniş. Mayın şüphesi için metal arar. |
-| 9 | Çamurluk | Paleti örter. Üzerine basmayın. |
+| 8 | Metal algılama bobinleri | 860 mm genişlikteki başlığın içinde. Mayın şüphesi için metal arar. |
+| 9 | Çamurluk | Paleti örter. “BASMAYIN” etiketi taşır. |
 | 10 | Radyo anteni | Veriyi ve komutları taşır. |
+| 11 | Kablosuz acil stop alıcısı | Uzaktan durdurma ve sinyal kesilince durma içindir. |
+| 12 | Ön temas tamponu | Birine değince robotu durdurmak içindir. Metal içermez. |
+| 13 | Kaldırma halkası | Dört adettir. Robot vinçle bu halkalardan kaldırılır. |
 
 ### İçinde ne var?
 
@@ -84,6 +87,10 @@ Robot boydan kesilmiş hâlde.
 | 5 | Gama sensörü | Bobinleri etkilememesi için kolun üzerindedir. |
 | 6 | Sensör başlığı | Bobinler vidalı, contalı kapağın altındadır. |
 | 7 | Taşıyıcı tekerlekler | Ağırlığı palet boyunca yayar. |
+| 8 | Kutup kapağı | Batarya kutbunun metale değmesini önlemek içindir. |
+| 9 | Bakım desteği | Panel altında çalışırken paneli açık tutmak içindir. |
+| 10 | Ön tampon | Sensör başlığının önünü sarar. |
+| 11 | Arka tampon | Geri giderken teması algılamak içindir. |
 
 ### Arkadan görünüş
 
@@ -94,9 +101,11 @@ Robot boydan kesilmiş hâlde.
 | No | Parça | Görevi |
 |---|---|---|
 | 1 | Arka acil durdurma | Robotun arkasından erişilir. |
-| 2 | İşaret boyası | Basınçsız, su bazlı boya haznesi. Şüpheli noktanın gerisine iz bırakır. |
-| 3 | Hava istasyonu | Rüzgâr, yağmur ve sıcaklığı ölçer. |
-| 4 | Tahliye vanası | Batarya gaz çıkarırsa gövdedeki basıncı boşaltmak içindir. |
+| 2 | Ana şalter | Bataryayı ayırır, asma kilitle kilitlenebilir. |
+| 3 | İşaret boyası | Basınçsız, su bazlı boya haznesi. Şüpheli noktanın gerisine iz bırakır. |
+| 4 | Hava istasyonu | Rüzgâr, yağmur ve sıcaklığı ölçer. |
+| 5 | Arka temas tamponu | Palet genişliğindedir, değince durdurmak içindir. |
+| 6 | Kablosuz stop alıcısı | Üst kapağın arkasındadır. |
 
 ## Robot parçaları
 
@@ -106,7 +115,7 @@ Kütleler bir adet içindir ve tahminîdir. Görseller aynı ölçekte değildir
 
 | Görsel | Parça | Adet | Malzeme | Kütle | Görevi | 3B dosya |
 |---|---|---|---|---|---|---|
-| <img src="web/gorseller/parca/hull.jpg" width="140" alt="Gövde"> | Gövde | 1 | Alüminyum 5083, lazer kesim ve kaynak | 14,8 kg | Bataryayı ve elektroniği taşır. | [STEP](robot_3b/parcalar/hull.step) |
+| <img src="web/gorseller/parca/hull.jpg" width="140" alt="Gövde"> | Gövde | 1 | Alüminyum 5083, lazer kesim ve kaynak | 15,5 kg | Bataryayı ve elektroniği taşır. | [STEP](robot_3b/parcalar/hull.step) |
 | <img src="web/gorseller/parca/cover.jpg" width="140" alt="Üst kapak"> | Üst kapak | 1 | Alüminyum 5083, lazer kesim ve kaynak | 6,2 kg | Gövdeyi kapatır, direği ve paneli taşır. | [STEP](robot_3b/parcalar/cover.step) |
 | <img src="web/gorseller/parca/side_frame.jpg" width="140" alt="Palet şasisi"> | Palet şasisi | 2 | Alüminyum 6061, kaynaklı | 8,3 kg | Tekerlekleri ve motoru gövdeye bağlar. | Tam modelde |
 | <img src="web/gorseller/parca/guard_right.jpg" width="140" alt="Palet iç koruması"> | Palet iç koruması | 2 | Alüminyum 5052, lazer kesim | 3,1 kg | Hareketli paleti yandan örter. | [STEP](robot_3b/parcalar/guard_right.step) |
@@ -153,6 +162,19 @@ Kütleler bir adet içindir ve tahminîdir. Görseller aynı ölçekte değildir
 | <img src="web/gorseller/parca/electronics.jpg" width="140" alt="Elektronik kutusu"> | Elektronik kutusu | 1 | Hazır kutu, IP67 | 3 kg | Bilgisayar, motor sürücü ve haberleşme içindedir. | Satın alınır |
 | <img src="web/gorseller/parca/estop.jpg" width="140" alt="Acil durdurma düğmesi"> | Acil durdurma düğmesi | 2 | Hazır parça, IP67 | 0,3 kg | Biri önde, biri arkadadır. | Satın alınır |
 | <img src="web/gorseller/parca/beacon.jpg" width="140" alt="Tepe lambası ve siren"> | Tepe lambası ve siren | 1 | Hazır parça, 95 dB | 0,4 kg | Çevredekileri ışık ve sesle uyarır. | Satın alınır |
+
+### Güvenlik donanımı
+
+| Görsel | Parça | Adet | Malzeme | Kütle | Görevi | 3B dosya |
+|---|---|---|---|---|---|---|
+| <img src="web/gorseller/parca/bumper_front.jpg" width="140" alt="Ön temas tamponu"> | Ön temas tamponu | 1 | Hazır parça, metalsiz köpük | 0,25 kg | Önden teması algılamak içindir. | Satın alınır |
+| <img src="web/gorseller/parca/bumper_rear.jpg" width="140" alt="Arka temas tamponu"> | Arka temas tamponu | 1 | Hazır parça, 800 mm | 0,9 kg | Arkadan teması algılamak içindir. | Satın alınır |
+| <img src="web/gorseller/parca/bumper_bar.jpg" width="140" alt="Tampon taşıyıcısı"> | Tampon taşıyıcısı | 1 | Alüminyum 6061, kaynaklı | 1,1 kg | Arka tamponu gövdeye bağlar. | [STEP](robot_3b/parcalar/bumper_bar.step) |
+| <img src="web/gorseller/parca/radio_stop.jpg" width="140" alt="Kablosuz stop alıcısı"> | Kablosuz stop alıcısı | 1 | Hazır parça, 24 V, IP67 | 0,4 kg | Uzaktan durdurma içindir. | Satın alınır |
+| <img src="web/gorseller/parca/fuse.jpg" width="140" alt="Ana sigorta"> | Ana sigorta | 1 | Hazır parça, Class T, 60 A | 0,4 kg | Kısa devrede akımı kesmek içindir. | Satın alınır |
+| <img src="web/gorseller/parca/isolator.jpg" width="140" alt="Ana şalter"> | Ana şalter | 1 | Hazır parça, 48 V DC, 250 A | 0,45 kg | Bataryayı ayırır ve kilitlenir. | Satın alınır |
+| <img src="web/gorseller/parca/lifting_eye.jpg" width="140" alt="Kaldırma halkası"> | Kaldırma halkası | 4 | Hazır parça, DIN 580 M10 | 0,09 kg | Vinçle kaldırma içindir. | Satın alınır |
+| <img src="web/gorseller/parca/prop.jpg" width="140" alt="Panel bakım desteği"> | Panel bakım desteği | 1 | Çelik, kaynaklı | 0,6 kg | Bakımda paneli açık tutmak içindir. | [STEP](robot_3b/parcalar/prop.step) |
 
 ## Harita ve arazi listesi
 
@@ -222,30 +244,27 @@ Geiger tüpünden geçen ışınım bir darbe üretir. Q1 bu darbeyi ESP32'nin o
 
 ## Mühendislik kontrol tablosu
 
-Tasarımcının üretimden önce tamamlayacağı kontroller. Değerler hesap veya bilgisayar testidir, gerçek parçada ölçülmedi.
+“Modele eklendi” parçanın çizildiğini gösterir, denendiğini değil. Değerler hesap veya bilgisayar testidir, gerçek parçada ölçülmedi.
 
 | Konu | Modeldeki durum | Karar veya kontrol | Durum |
 |---|---|---|---|
-| Batarya | 25,6 V 50 Ah; ana sigorta, şalter ve kutup kapağı yok | Sigorta değeri, kablo kesiti, kutup yalıtımı | Açık |
-| İtme kuvveti | Yaklaşık 1.240 N, insan algılama yok (hesap) | Tork sınırı, temas kenarı, kablosuz acil stop | Açık |
-| Panel kapanması | Yaklaşık 630 N sıkıştırma (hesap) | Akım sınırı, bakım desteği | Açık |
-| Menteşe ve piston pimleri | Kilitlenmiyor, titreşimle çıkabilir | Daha uzun, kopilyalı pimler | Açık |
-| Ön kol | Motor mili kola kilitli değil, kol yaklaşık 8 kg | Kama veya çapraz cıvata | Açık |
-| Kaldırma | Yaklaşık 156 kg, yük değeri belli halka yok | Kaldırma halkaları, vinç, hafifletme | Açık |
-| Şasi | 6,5 kN dikey ve 1,6 kN yanal yükte güvenlik katsayısı 1,46, hedef 1,3 (bilgisayar testi) | Kaynak ve cıvata hesabı, yorulma | Kısmen denendi |
+| Batarya | Kutup kapakları, 60 A ana sigorta, kilitli şalter ve lastik altlık eklendi | Kablo kesiti, sigorta seçimi, elektrik mühendisi onayı | Modele eklendi |
+| İtme kuvveti | Yaklaşık 1.240 N (hesap). Ön ve arka tampon ile kablosuz stop eklendi; yanlar algılamıyor | Seri durdurma devresi, tork sınırı, durma mesafesi ölçümü | Modele eklendi |
+| Panel kapanması | Yaklaşık 630 N sıkıştırma (hesap). Bakım desteği eklendi | Motor sürücüde 150 N kapanma sınırı | Kısmen eklendi |
+| Menteşe ve piston pimleri | Uzun, pullu ve kopilyalı pimler eklendi | Montaj ve titreşim kontrolü | Modele eklendi |
+| Ön kol | Motor mili iki M8 çapraz cıvatayla kilitlendi | Cıvata dayanımı | Modele eklendi |
+| Kaldırma | Yaklaşık 162,5 kg. Dört M10 halka eklendi; çerçevede çapraz iki halkaya 1.210'ar N yükte güvenlik katsayısı 3,33, hedef 3 (bilgisayar testi) | Diş ve kaynak hesabı, deneme kaldırışı | Modele eklendi |
+| Çamurluklar | Cıvatalandı, dört “BASMAYIN” etiketi eklendi | Etiketlerin sahada okunurluğu | Modele eklendi |
+| Arka tampon | 500 N yaslanmada güvenlik katsayısı 3,51, hedef 2 (bilgisayar testi) | Çarpma yükü | Kısmen denendi |
+| Şasi | 6,9 kN dikey ve 1,7 kN yanal yükte güvenlik katsayısı 1,38, hedef 1,3 (bilgisayar testi) | Kaynak ve cıvata hesabı, yorulma | Kısmen denendi |
 | Sensör direği | 550 N yanal yükte güvenlik katsayısı 1,74, hedef 1,3 (bilgisayar testi) | Rüzgâr ve titreşim | Kısmen denendi |
-| Devrilme | Yanda yaklaşık 54°, önde ve arkada 45° (durağan hesap) | Hareket, rüzgâr ve eğim testi | Kısmen hesaplandı |
-| Cıvatalı bağlantılar | Batarya kayışı, motor ve çamurluk cıvataları modelde var | Dayanım ve sıkma torku | Denenmedi |
-| Panel ve kamera vidaları | Delikleri modelde yok | Delik yerleri ve vida ölçüsü | Açık |
+| Devrilme | Yanda yaklaşık 54°, önde ve arkada 45° (153 kg'lık önceki sürümün durağan hesabı) | Yeni kütleyle hesap, hareket ve eğim testi | Yeniden hesaplanacak |
+| Cıvatalı bağlantılar | Batarya kayışı, motor, çamurluk, panel ve kamera vidaları modelde var | Dayanım ve sıkma torku | Denenmedi |
 | Sensörler ve alarm yazılımı | Kalibre edilmedi, ESP32'de derlenmedi | Kalibrasyon ve saha testi | Denenmedi |
 
-## Robotun bilinen güvenlik eksikleri
+## Kalan güvenlik eksikleri
 
-Yapımdan önce giderilmeli ve yetkin bir mühendise kontrol ettirilmelidir:
-
-- Batarya kutup kapakları, ana sigorta ve kilitlenebilir şalter yok; kısa devre ve yangın riski var.
-- İnsanı algılayan veya temasla durduran donanım ve kablosuz acil stop yok.
-- Güneş paneli kapanırken eli sıkıştırabilir; menteşe ve piston pimleri kilitlenmiyor.
-- Yük değeri belli kaldırma halkaları yok. Robot elle kaldırılmamalıdır.
-- Ön kolun motor mili kilitli değil, kol düşebilir.
-- Çamurlukların üzerine basılmamalıdır.
+- Seri durdurma devresi, motor tork sınırı ve panel kapanma sınırı henüz yapılmadı; bir elektrik mühendisi kontrol etmelidir.
+- Robotun yanları teması algılamaz.
+- Tamponların yetmesi durma mesafesine bağlıdır, düşük hızda ölçülmelidir.
+- Robot elle kaldırılmaz, çamurluklara basılmaz.
