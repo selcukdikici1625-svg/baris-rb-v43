@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barış RB V43 saha merkezi</title>
+<meta name="claude:search" content="Barış RB V43 paletli ölçüm robotunun saha merkezi: örnek radyasyon haritası, GPS koordinatlı arazi listesi, yıllara göre Cs-137 azalması, serpinti alarm devresinin şeması ve güneş enerjisi hesabı. Kullanıcı kendi CSV ölçümlerini yükleyip listeyi indirebilir. Mavi, sarı ve beyaz harita görünümü. Radyasyon haritası, fallout map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#10263a,#e8f1f8);--blue:light-dark(#0a5fa8,#0b4a80);--pale:light-dark(#e2eff9,#132a3d);--line:light-dark(#b9cbd9,#34506a);--yel:#ffd100;--red:light-dark(#b80f28,#ff6b78);--link:light-dark(#0a5fa8,#7cc0f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}h3{font-size:22px}
+p{max-width:68ch;margin:0 0 12px}.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.pale{background:var(--pale)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums}
+button,select,.file{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--blue);color:#fff}.top p{margin:6px 0 0}.top .band{padding-block:22px}
+.note{background:var(--yel);color:#10263a;font-weight:600}.note .band{padding-block:10px}.note p{max-width:none;margin:0 auto}
+.map{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:start}#harita{display:block;width:100%;height:auto;background:#cfe3c4;border-radius:4px}#harita rect.c{cursor:pointer}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}.ctl label{flex:1 1 260px}input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.key{list-style:none;padding:0;margin:14px 0}.key li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);align-items:center}.key i{width:18px;height:18px;border-radius:2px}
+#sec{background:var(--pale);padding:14px 16px;border-radius:4px}#sec b.d{font:700 38px/1.1 "Barlow Condensed",sans-serif;display:block}
+@media(max-width:820px){.map{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="band"><h1>Barış RB V43 saha merkezi</h1><p>Paletli robotun ölçtüğü araziler. Tasarımcı: Selçuk Dikici, Endüstri Mühendisi</p></div></header>
+<div class="note"><div class="band"><p id="kaynak">Örnek veri: hayalî bir saha, gerçek bir yeri göstermez. İşaretsiz alan güvenli demek değildir.</p></div></div>
+<main>
+<section class="band"><div class="map"><div>
+<svg id="harita" viewBox="0 0 960 600" role="img" aria-label="Arazi karelerinin doz haritası"></svg>
+<div class="ctl"><label for="yil">Bugünden <b id="yilY">0</b> yıl sonra (yalnız Cs-137 bozunması)<input type="range" id="yil" min="0" max="300" step="5" value="0"></label></div>
+</div><div><div id="sec" aria-live="polite"></div><ul class="key" id="key"></ul></div></div></section>
+
+<section class="band pale"><h2>GPS koordinatlı arazi listesi</h2>
+<p>Her satır 50 metrelik bir karedir. “Ön aday” yalnızca ayrıntılı etüde değer demektir; yerleşim izni yetkili kurumundur. Bekleme süresi, dozun doğal bozunmayla 0,3 µSv/h altına inmesidir.</p>
+<div class="ctl" style="margin-bottom:12px"><select id="suz" aria-label="Sınıfa göre süz"></select><button id="csv">CSV indir</button><button id="geo">GeoJSON indir</button><label class="file" style="flex:0 1 auto" for="yukle">Kendi CSV ölçümlerini yükle</label><input type="file" id="yukle" accept=".csv" style="position:absolute;opacity:0;width:1px;height:1px"></div>
+<p id="msj" role="status">CSV sütunları: enlem, boylam, doz, suphe. Suphe boş, mayin, kimyasal ya da biyolojik olabilir. Beşten az ölçümü olan kare aday sayılmaz.</p>
+<div class="scroll" style="max-height:520px;overflow-y:auto"><table><thead><tr><th>Enlem</th><th>Boylam</th><th>Sınıf</th><th class="n">µSv/h</th><th class="n">Bekleme</th></tr></thead><tbody id="liste"></tbody></table></div></section>
+
+<style>#sema{min-width:900px;width:100%;height:auto;display:block}#sema .w{stroke:var(--ink);fill:none;stroke-width:2}#sema .b{fill:var(--pale);stroke:var(--ink);stroke-width:2}#sema text{fill:var(--ink);font:600 14px Barlow,sans-serif}#sema .hv{stroke:var(--red);stroke-width:3;fill:none}#sema .hvt{fill:var(--red)}#sema .dot{fill:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;margin-top:24px}.lev{display:grid;gap:3px}.lev div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px;color:#10263a}.lev b{font:700 24px/1.1 "Barlow Condensed",sans-serif}</style>
+<section class="band"><h2>Serpinti alarm devresi</h2><p>Geiger tüpünün her darbesi ESP32'de sayılır. Alarm yerelde çalışır; internet kesilse de siren ve ışıklar sürer.</p>
+<div class="scroll"><svg id="sema" viewBox="0 0 1100 600" role="img" aria-label="Alarm devresi şeması"></svg></div>
+<p style="color:var(--red);font-weight:600;margin-top:12px">400 V bölümü çarpar. Enerjiyi kesip kondansatörün boşalmasını bekleyin, bu bölümü yalıtımlı kapakla örtün ve elektrikte deneyimli birine kontrol ettirin.</p>
+<div class="two"><div><h3>Alarm düzeyleri</h3><div class="lev">
+<div style="background:#a8dfc0"><b>&lt; 0,3 µSv/h</b><span>Yeşil ışık. Doğal düzey aralığı.</span></div>
+<div style="background:#ffe98a"><b>≥ 0,3</b><span>Sarı ışık. Artış var, izlenir. Bu eşik proje seçimidir.</span></div>
+<div style="background:#ffd100"><b>≥ 1</b><span>Sarı ışık, 5 saniyede bir ses. IAEA OIL3: yerel gıda, süt ve yağmur suyu kısıtı.</span></div>
+<div style="background:#ff9f52"><b>≥ 25</b><span>Kırmızı ışık, saniyede bir ses. IAEA OIL2, reaktör durduktan 10 gün sonrası: geçici taşınma.</span></div>
+<div style="background:#ff8d8d"><b>≥ 100</b><span>Hızlı siren. OIL2'nin ilk 10 gün değeri; 1000'de OIL1 tahliye. SBM-20 yaklaşık 770 üstünü ölçemez, “ölçek aşımı” verir.</span></div>
+<div style="background:#d3c0ea"><b>Arıza</b><span>60 saniye hiç darbe yoksa sarı ve kırmızı sırayla yanar. Temiz sayılmaz.</span></div></div></div>
+<div><h3>Parça listesi</h3><table><tbody id="parca"></tbody></table></div></div></section>
+
+<section class="band pale"><h2>Şüpheli nokta bulunduğunda</h2><p>Robot teşhis koymaz ve hiçbir şeye dokunmaz. Yalnızca şüpheyi işaretler, kararı uzman verir.</p>
+<div class="scroll"><table style="min-width:640px"><thead><tr><th>Tehlike</th><th>Robotun algıladığı</th><th>Robotun yaptığı</th><th>Göremediği</th></tr></thead><tbody>
+<tr><td><b>Mayın, patlayıcı</b></td><td>Öndeki bobinde metal sinyali, kamerada olağandışı şekil</td><td>Durur, kendi izinden geri çekilir, geride boya işareti bırakır</td><td>Az metalli veya derin mayın. Taranan yol temizlenmiş sayılmaz.</td></tr>
+<tr><td><b>Kimyasal kalıntı</b></td><td>PID ve elektrokimyasal gaz sensöründe artış</td><td>Kareyi ve sekiz komşusunu şüpheli yapar</td><td>Buharlaşmayan kalıntı. Yakıt ve çözücü de yanlış alarm verir.</td></tr>
+<tr><td><b>Biyolojik kalıntı</b></td><td>Parçacık sayacında olağandışı artış, operatör gözlemi</td><td>Noktayı laboratuvar örneklemesi için işaretler</td><td>Türü. Sahada anında ve kesin sonuç veren sensör yoktur.</td></tr></tbody></table></div>
+<p style="margin-top:14px">Şüpheli kayıt kendiliğinden silinmez. Sunucuda uzman adı ve belge numarasıyla kapatılır. Robotun ağırlığı mayını patlatabilir; bilinen mayınlı alana sokulmaz, insanlar uzakta durur.</p></section>
+
+<style>.en{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 36px}.bar{margin:10px 0}.bar i{display:block;height:26px;border-radius:2px}#sure{font:700 clamp(36px,6vw,60px)/1 "Barlow Condensed",sans-serif;display:block}</style>
+<section class="band"><h2>Güneş enerjisiyle günlük çalışma</h2><div class="en"><div>
+<label for="pw">Panel gücü <b id="pwY"></b><input type="range" id="pw" min="100" max="400" step="10" value="190"></label>
+<label for="gs">Tam güneş saati <b id="gsY"></b><input type="range" id="gs" min="1" max="8" step="0.5" value="4.5"></label>
+<label for="kg">Robot kütlesi <b id="kgY"></b><input type="range" id="kg" min="40" max="250" step="1" value="156"></label></div>
+<div><span id="sure"></span><p id="sureA"></p><div class="bar" id="bar"></div><p>Hesap: panel verimi 0,65, yumuşak zeminde yuvarlanma direnci 0,15, hız 0,5 m/s, tahrik verimi 0,5, elektronik 40 W. 156 kg, 3B modelin tahminî kütlesidir. Bunlar tahmindir; ilk prototipte ölçülmelidir.</p></div></div></section>
+
+<section class="band pale"><h2>Kaynaklar ve sınırlar</h2><p>Doz eşikleri: <a style="color:var(--link)" href="https://www-pub.iaea.org/MTCD/Publications/PDF/EPR_NPP_OILs_2017_web.pdf">IAEA EPR-NPP-OILs 2017</a>. Tüp değerleri: <a style="color:var(--link)" href="https://mightyohm.com/blog/products/geiger-counter/sbm-20-tube-specs/">SBM-20 özellikleri</a>.</p>
+<p>SBM-20 için CPM'den µSv/h'ye çevrim yaklaşıktır; cihaz yetkili laboratuvarda kalibre edilmeden sağlık kararı verilmez. Gama doz hızı, alfa yayan plütonyum gibi kirlilikleri göstermez; toprak örneği gerekir. Gerçek acil durumda AFAD ve Nükleer Düzenleme Kurumu duyurularına uyun, Türkiye'de 112'yi arayın.</p></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),R=[["Yaşam alanı ön adayı","#1f9d61"],["İzlenecek","#a6cf4d"],["Gıda ve su kısıtı","#ffd100"],["Yerleşime kapalı","#f07c1b"],["Acil tahliye düzeyi","#c8102e"],["Şüpheli","#6b2fa0"],["Yetersiz ölçüm","#8a98a5"]],TUR={mayin:"Mayın / patlayıcı",kimyasal:"Kimyasal kalıntı",biyolojik:"Biyolojik kalıntı"};
+const FON=.1,D=50/111320,f=(x,n=2)=>x.toLocaleString("tr-TR",{maximumFractionDigits:n}),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+let sah=[],yil=0,sec=null;
+const doz=c=>c.d<=FON?c.d:FON+(c.d-FON)*2**(-yil/30.17);
+const sinif=c=>{if(c.s)return 5;const d=doz(c);return d>=100?4:d>=25?3:d>=1?2:c.n<5?6:d>=.3?1:0};
+const bek=c=>c.s?null:c.d<.3?0:Math.ceil(30.17*Math.log2((c.d-FON)/.2));
+function ornek(){const a=[],sp=[[4,2,"mayin"],[12,8,"kimyasal"],[1,8,"biyolojik"]];for(let y=0;y<10;y++)for(let x=0;x<16;x++){const q=(x-11)*.82+(y-3)*.57,r=-(x-11)*.57+(y-3)*.82,s=sp.find(p=>Math.abs(p[0]-x)<2&&Math.abs(p[1]-y)<2);a.push({x,y,e:(9.5-y)*D,b:(x+.5)*D,d:+(.09+140*Math.exp(-(q*q/7+r*r/2.2))+.05*((x*7+y*13)%5)/5).toFixed(2),s:s?s[2]:"",m:!!s&&s[0]===x&&s[1]===y})}return a}
+function kur(a){sah=a;sec=a.reduce((p,c)=>c.d>p.d?c:p,a[0]);ciz()}
+function ciz(){const X=Math.max(...sah.map(c=>c.x))+1,Y=Math.max(...sah.map(c=>c.y))+1,w=60,h=60,W=X*w,H=Y*h;$("harita").setAttribute("viewBox",`0 0 ${W} ${H}`);
+let s=sah.map((c,i)=>`<rect class="c" data-i="${i}" x="${c.x*w}" y="${c.y*h}" width="${w}" height="${h}" fill="${R[sinif(c)][1]}" fill-opacity=".82" stroke="#fff" stroke-opacity=".55"/>`).join("");
+if(sah.orn){const p=[];for(let y=0;y<Y;y++){const l=[...Array(X).keys()];if(y%2)l.reverse();p.push(...l.map(x=>[x,y]))}
+s+=`<path d="M-20 ${H*.93}C${W*.2} ${H*.6} ${W*.45} ${H*1.02} ${W*.6} ${H*.72}S${W*.85} ${H*.75} ${W+20} ${H*.55}" fill="none" stroke="#3f9bd8" stroke-width="13" opacity=".8"/><text x="${W*.86}" y="${H*.74}" font-size="16" font-weight="600" fill="#10263a">Dere</text><g transform="translate(30 ${H-150})"><rect x="-13" y="-22" width="8" height="44" rx="3" fill="#10263a"/><rect x="5" y="-22" width="8" height="44" rx="3" fill="#10263a"/><rect x="-9" y="-17" width="18" height="34" rx="3" fill="#fff"/><rect x="-6" y="-9" width="12" height="22" fill="#0a5fa8"/><circle cy="-13" r="3" fill="#ffd100"/></g><text x="50" y="${H-145}" font-size="16" font-weight="600" fill="#10263a">Robot</text>`}
+s+=sah.filter(c=>c.m).map(c=>`<g pointer-events="none" transform="translate(${c.x*w+w/2} ${c.y*h+h/2})"><path d="M0-22 21 15H-21Z" fill="#fff" stroke="#10263a" stroke-width="3" stroke-linejoin="round"/><text y="10" text-anchor="middle" font-size="22" font-weight="700" fill="#10263a">!</text></g>`).join("");
+if(sec)s+=`<rect pointer-events="none" x="${sec.x*w+2}" y="${sec.y*h+2}" width="${w-4}" height="${h-4}" fill="none" stroke="#10263a" stroke-width="4"/>`;$("harita").innerHTML=s;
+const say=R.map((_,i)=>sah.filter(c=>sinif(c)===i).length);$("key").innerHTML=R.map((r,i)=>`<li><i style="background:${r[1]}"></i>${r[0]}<b>${say[i]} kare</b></li>`).join("");
+const k=bek(sec);$("sec").innerHTML=`<b class="d">${f(doz(sec))} µSv/h</b><b>${R[sinif(sec)][0]}</b><br>${sec.e.toFixed(6)}, ${sec.b.toFixed(6)}<br>${sec.s?esc(TUR[sec.s])+" şüphesi. Zamanla geçmez, uzman incelemesi gerekir.":k?`Bugünden yaklaşık ${k} yıl sonra 0,3 µSv/h altına iner.`:"Ölçülen doz doğal düzey aralığında."}`;liste()}
+function liste(){const v=$("suz").value;$("liste").innerHTML=sah.filter(c=>v===""||sinif(c)==v).sort((a,b)=>sinif(a)-sinif(b)||a.d-b.d).slice(0,300).map(c=>{const k=bek(c);return`<tr><td>${c.e.toFixed(6)}</td><td>${c.b.toFixed(6)}</td><td>${R[sinif(c)][0]}${c.s?" ("+esc(TUR[c.s])+")":""}</td><td class="n">${f(doz(c))}</td><td class="n">${k===null?"Uzman":k?k+" yıl":"Yok"}</td></tr>`}).join("")}
+$("suz").innerHTML='<option value="">Tüm sınıflar</option>'+R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");$("suz").onchange=liste;
+$("harita").onclick=e=>{const i=e.target.dataset.i;if(i){sec=sah[i];ciz()}};
+$("yil").oninput=e=>{yil=+e.target.value;$("yilY").textContent=yil;ciz()};
+async function indir(ad,m,t){try{if(!window.claude){const u=URL.createObjectURL(new Blob([m],{type:t})),l=document.createElement("a");l.href=u;l.download=ad;l.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);$("msj").textContent=ad+" hazırlandı.";return}const d=await window.claude.use("downloads");if(!d)throw 0;await d.save({filename:ad,data:new Blob([m],{type:t})});$("msj").textContent=ad+" hazırlandı."}catch(e){$("msj").textContent="Dosya indirilemedi. Listeyi tablodan seçip kopyalayabilirsiniz."}}
+const NOT=()=>sah.orn?"HAYALÎ ÖRNEK VERİ":"";
+$("csv").onclick=()=>indir("araziler.csv","\ufeffenlem,boylam,sinif,doz,suphe,bekleme_yili,not\n"+sah.map(c=>[c.e.toFixed(6),c.b.toFixed(6),R[sinif(c)][0],doz(c).toFixed(3),c.s,bek(c)??"",NOT()].join()).join("\n"),"text/csv");
+$("geo").onclick=()=>indir("araziler.geojson",JSON.stringify({type:"FeatureCollection",features:sah.map(c=>({type:"Feature",properties:{sinif:R[sinif(c)][0],doz:+doz(c).toFixed(3),suphe:c.s,not:NOT()},geometry:{type:"Point",coordinates:[+c.b.toFixed(6),+c.e.toFixed(6)]}}))}),"application/geo+json");
+$("yukle").onchange=async e=>{const F=e.target.files[0];e.target.value="";if(!F)return;try{
+const L=(await F.text()).replace(/^\ufeff/,"").trim().split(/\r?\n/),ay=L[0].includes(";")?";":",",H=L[0].toLowerCase().split(ay).map(x=>x.trim()),K=["enlem","boylam","doz"].map(k=>H.indexOf(k)),S=H.indexOf("suphe");if(K.includes(-1))throw"enlem, boylam ve doz sütunları gerekli.";
+const o=L.slice(1).filter(Boolean).map((l,i)=>{const p=l.split(ay),n=K.map(k=>{const t=(p[k]||"").trim();return t===""?NaN:+(ay===";"?t.replace(",","."):t)});const s=S<0?"":(p[S]||"").trim().toLowerCase();if(n.some(x=>!isFinite(x))||n[2]<0||Math.abs(n[0])>85||Math.abs(n[1])>180||(s&&!Object.hasOwn(TUR,s)))throw(i+2)+". satır okunamadı.";return{e:n[0],b:n[1],d:n[2],s}});if(!o.length)throw"dosyada ölçüm yok.";
+const by=o.reduce((a,c)=>a+c.e,0)/o.length,db=D/Math.cos(by*Math.PI/180),i0=Math.max(...o.map(c=>Math.floor(c.e/D))),j0=Math.min(...o.map(c=>Math.floor(c.b/db))),M=new Map;
+for(const c of o){const y=i0-Math.floor(c.e/D),x=Math.floor(c.b/db)-j0;if(x>79||y>79)throw"ölçümler 4 km'den geniş bir alana yayılıyor. Dosyayı bölün.";const k=x+","+y,q=M.get(k);if(!q)M.set(k,{...c,n:1,x,y,e:(i0-y+.5)*D,b:(x+j0+.5)*db,m:!!c.s});else{q.n++;q.d=Math.max(q.d,c.d);if(c.s){q.s=c.s;q.m=true}}}
+const a=[...M.values()];for(const c of a.filter(c=>c.m))for(const n of a)if(!n.s&&Math.abs(n.x-c.x)<2&&Math.abs(n.y-c.y)<2)n.s=c.s;
+kur(a);$("kaynak").textContent=`${F.name}: ${o.length} ölçüm. İşaretsiz alan güvenli demek değildir.`;$("msj").textContent="Dosya yüklendi. Veri yalnız bu tarayıcıda, sayfa açıkken durur."}catch(h){$("msj").textContent="Yüklenemedi: "+(typeof h==="string"?h:"dosya okunamadı.")}};
+const T=(x,y,t,a="start",c="")=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`,B=(x,y,w,h,...t)=>`<rect class="b" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`+t.map((s,i)=>T(x+w/2,y+h/2+5+(i-(t.length-1)/2)*18,s,"middle")).join(""),W=(d,c="w")=>`<path class="${c}" d="${d}"/>`,G=(x,y)=>W(`M${x} ${y}v10M${x-12} ${y+10}h24M${x-7} ${y+15}h14M${x-3} ${y+20}h6`),Rh=(x,y,t)=>`<rect class="b" x="${x}" y="${y-8}" width="50" height="16"/>`+T(x+25,y-14,t,"middle"),Rv=(x,y,t)=>`<rect class="b" x="${x-8}" y="${y}" width="16" height="44"/>`+T(x+14,y+27,t),N=(x,y)=>`<circle class="dot" cx="${x}" cy="${y}" r="4"/>`,Q=(x,y,n)=>`<circle class="b" cx="${x}" cy="${y}" r="24"/>`+W(`M${x-24} ${y}h14M${x-10} ${y-13}v26M${x-10} ${y-6}L${x+8} ${y-17}V${y-24}M${x-10} ${y+6}L${x+8} ${y+17}V${y+24}M${x} ${y+17}l8 0l-3 -7`)+T(x+28,y+22,n);
+let z="";z+=B(20,100,130,60,"5 V → 400 V","HV modülü")+W("M150 130H200M250 130H290","hv")+Rh(200,130,"R1 5,1 MΩ")+`<rect class="b" x="290" y="112" width="130" height="36" rx="18"/>`+W("M290 130H400")+T(355,102,"SBM-20 Geiger tüpü","middle")+T(270,152,"+","middle","hvt")+W("M420 130H500M460 130V160")+N(460,130)+Rv(460,160,"R2 100 kΩ")+W("M460 204V214")+G(460,214)+Rh(500,130,"R3 10 kΩ")+W("M550 130H586")+Q(610,130,"Q1 2N3904")+W("M618 154V214")+G(618,214)+W("M618 106V72")+Rv(618,28,"R4 10 kΩ")+W("M618 28V16")+T(628,18,"3,3 V")+N(618,88)+W("M618 88H740");
+z+=`<rect class="b" x="740" y="50" width="130" height="430" rx="6"/>`+T(790,170,"ESP32","middle")+T(790,190,"DevKit","middle")+T(748,93,"34")+T(748,253,"16 RX")+T(748,283,"17 TX")+T(748,353,"32")+T(748,413,"35")+T(748,463,"5V");
+z+=B(420,235+15,150,50,"GPS modülü","NEO-M8N")+W("M570 258H655V248H740M570 288H655V278H740")+B(420,325,150,44,"Susturma düğmesi")+W("M570 348H740M420 347H400V352")+G(400,352);
+z+=B(20,430,120,56,"Güneş paneli","6 V, 6 W")+B(180,430,130,56,"MPPT şarj","CN3791")+B(350,430,130,56,"Li-ion 18650","korumalı, 1S")+B(560,430,120,56,"5 V yükseltici")+W("M140 458H180M310 458H350M480 458H560M680 458H740")+N(520,458)+W("M520 458V408H560M610 408H740")+Rh(560,408,"R5 100 kΩ")+N(650,408)+W("M650 408V396")+`<rect class="b" x="642" y="372" width="16" height="24"/>`+T(642,364,"R6 100 kΩ")+W("M658 384H690V384")+G(690,384)+W("M710 458V530H8V130H20")+N(710,458)+T(60,548,"5 V hattı: HV modülü, GPS ve siren");
+[["25",90,"Yeşil"],["26",160,"Sarı"],["27",230,"Kırmızı"]].forEach(([p,y,t])=>{z+=T(862,y+5,p,"end")+W(`M870 ${y}H890M940 ${y}H965M985 ${y}H1010V${y+8}`)+Rh(890,y,"330 Ω")+W(`M965 ${y-10}v20l20 -10ZM985 ${y-10}v20`)+G(1010,y+8)+T(1030,y+5,t)});
+z+=T(862,385,"13","end")+W("M870 380H890M940 380H956")+Rh(890,380,"R7 1 kΩ")+Q(980,380,"Q2 2N2222")+W("M988 404V420")+G(988,420)+W("M988 356V340")+B(930,290,120,50,"Aktif siren","5 V, < 200 mA")+W("M1050 315H1075V530H710")+T(805,500,"GND ortak","middle")+W("M805 505V512")+G(805,506);
+$("sema").innerHTML=z;
+$("parca").innerHTML=[["ESP32 DevKit","1"],["SBM-20 Geiger tüpü ve klipsleri","1"],["5 V girişli 400 V HV modülü, akım sınırlı","1"],["NEO-M8N GPS modülü","1"],["2N3904 / 2N2222 transistör","1 / 1"],["Direnç: 5,1 MΩ (400 V'a uygun)","1"],["Direnç: 100 kΩ / 10 kΩ / 1 kΩ / 330 Ω","3 / 2 / 1 / 3"],["LED yeşil, sarı, kırmızı","1'er"],["5 V aktif siren","1"],["Susturma düğmesi","1"],["CN3791 MPPT şarj, 6 V 6 W panel","1"],["Korumalı 18650 pil ve yuva","1"],["5 V yükseltici, en az 1 A","1"],["IP65 kutu, havalandırma membranlı","1"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("");
+function en(){const p=+$("pw").value,g=+$("gs").value,m=+$("kg").value,E=p*g*.65,s=m*9.81*.15*.5/.5,t=E/(s+40);$("pwY").textContent=p+" W";$("gsY").textContent=f(g,1);$("kgY").textContent=m+" kg";$("sure").textContent=f(t,1)+" saat/gün";$("sureA").textContent=`Yaklaşık ${f(t*1.8,1)} km yol. Günde ${f(E,0)} Wh gelir, sürüşte ${f(s+40,0)} W harcanır.`;$("bar").innerHTML=`<div>Sürüş ${f(s,0)} W</div><i style="width:${s/(s+40)*100}%;background:var(--blue)"></i><div>Elektronik 40 W</div><i style="width:${40/(s+40)*100}%;background:var(--yel)"></i>`}
+["pw","gs","kg"].forEach(i=>$(i).oninput=en);en();
+const o=ornek();o.orn=true;kur(o);
+}</script></body></html>

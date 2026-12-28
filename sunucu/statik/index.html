@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barış RB V43 arazi haritası</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#10263a;background:#fff}header{background:#0a5fa8;color:#fff;padding:14px 20px}h1{font-size:24px;margin:0}
+#uyari{background:#ffd100;padding:10px 20px;font-weight:600}#harita{height:60vh}main{padding:16px 20px;overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid #cfd9e2}td.s{text-align:right}</style></head>
+<body><header><h1>Barış RB V43 arazi haritası</h1>Tasarım: Selçuk Dikici, Endüstri Mühendisi</header>
+<div id="uyari" role="status">Yükleniyor</div><div id="harita"></div>
+<main><p><a href="/api/araziler.csv">CSV indir</a> · <a href="/api/araziler.geojson">GeoJSON</a> · <a href="/api/supheler.geojson">Şüpheli noktalar</a></p>
+<table><thead><tr><th>Arazi</th><th>Enlem</th><th>Boylam</th><th>Sınıf</th><th>En yüksek µSv/h</th><th>Ölçüm</th></tr></thead><tbody id="liste"></tbody></table></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+const R={"Yaşam alanı ön adayı":"#1f9d61","İzlenecek":"#8fbf3f","Gıda ve su kısıtı":"#ffd100","Yerleşime kapalı":"#f07c1b","Acil tahliye düzeyi":"#c8102e","Şüpheli":"#6b2fa0","Yetersiz ölçüm":"#8a98a5"};
+const m=L.map('harita').setView([39,35],6);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap katkıcıları'}).addTo(m);
+const kat=L.layerGroup().addTo(m);let ilk=true;
+const kutu=s=>{const d=document.createElement('div');d.textContent=s;return d};
+const sayi=p=>p.en_yuksek_doz==null?'-':(p.olcek_asimi?'>':'')+p.en_yuksek_doz.toLocaleString('tr-TR',{maximumFractionDigits:2});
+async function yenile(){try{
+ const al=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+ const [a,s]=await Promise.all([al('/api/araziler.geojson'),al('/api/supheler.geojson')]);kat.clearLayers();
+ const g=L.geoJSON(a,{style:f=>({color:R[f.properties.sinif],weight:1,fillOpacity:.5}),onEachFeature:(f,l)=>l.bindPopup(kutu(`${f.properties.sinif}, ${sayi(f.properties)} µSv/h, ${f.properties.olcum_sayisi} ölçüm. ${f.properties.suphe}`))}).addTo(kat);
+ L.geoJSON(s,{pointToLayer:(f,l)=>L.circleMarker(l,{radius:8,color:'#fff',fillColor:'#6b2fa0',fillOpacity:1}),onEachFeature:(f,l)=>l.bindPopup(kutu(`ŞÜPHELİ: ${f.properties.tur}, ${f.properties.zaman}`))}).addTo(kat);
+ if(ilk&&a.features.length){m.fitBounds(g.getBounds(),{maxZoom:17});ilk=false}
+ liste.replaceChildren(...a.features.map(({properties:p})=>{const t=document.createElement('tr');[p.arazi,p.enlem.toFixed(6),p.boylam.toFixed(6),p.sinif,sayi(p),p.olcum_sayisi].forEach(x=>t.insertCell().textContent=x);return t}));
+ uyari.textContent=a.uyari}catch(e){uyari.textContent='Veri alınamadı. Haritadaki bilgi eski olabilir.'}}
+yenile();setInterval(yenile,30000);
+</script></body></html>
