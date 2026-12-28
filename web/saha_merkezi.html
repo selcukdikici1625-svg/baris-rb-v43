@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Barış RB V43 saha merkezi</title>
-<meta name="claude:search" content="Barış RB V43 paletli ölçüm robotunun saha merkezi: numaralı robot görselleri, örnek radyasyon haritası, GPS koordinatlı arazi listesi, yıllara göre Cs-137 azalması, serpinti alarm devresinin şeması ve güneş enerjisi hesabı. Kullanıcı kendi CSV ölçümlerini yükleyip listeyi indirebilir. Mavi, sarı ve beyaz harita görünümü. Radyasyon haritası, fallout map.">
+<meta name="claude:search" content="Barış RB V43 paletli ölçüm robotunun saha merkezi: numaralı robot görselleri ve parça kataloğu, örnek radyasyon haritası, GPS koordinatlı arazi listesi, yıllara göre Cs-137 azalması, serpinti alarm devresinin şeması ve güneş enerjisi hesabı. Kullanıcı kendi CSV ölçümlerini yükleyip listeyi indirebilir. Mavi, sarı ve beyaz harita görünümü. Radyasyon haritası, fallout map.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#10263a,#e8f1f8);--blue:light-dark(#0a5fa8,#0b4a80);--pale:light-dark(#e2eff9,#132a3d);--line:light-dark(#b9cbd9,#34506a);--yel:#ffd100;--red:light-dark(#b80f28,#ff6b78);--link:light-dark(#0a5fa8,#7cc0f5)}
@@ -48,9 +48,43 @@ button,select,.file{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 
 <div class="fig"><img src="gorseller/robot-kesit.jpg" width="1280" height="960" alt="Barış RB V43, i̇çinde ne var?, numaralı parçalar"><div><h3>İçinde ne var?</h3>Robot boydan kesilmiş hâlde.<ol><li><span><b>Batarya.</b> 24 V LiFePO4, yaklaşık 1,3 kWh. Robotun enerji deposu.</span></li><li><span><b>Tahrik motoru.</b> Her palet için bir motor vardır.</span></li><li><span><b>Kaldırma pistonu.</b> Paneli güneşe doğru 0-35° eğer.</span></li><li><span><b>Orta panel.</b> Tarama sürerken de elektrik üretir.</span></li><li><span><b>Gama sensörü.</b> Bobinleri etkilememesi için kolun üzerindedir.</span></li><li><span><b>Sensör başlığı.</b> Bobinler vidalı, contalı kapağın altındadır.</span></li><li><span><b>Taşıyıcı tekerlekler.</b> Ağırlığı palet boyunca yayar.</span></li></ol></div></div>
 <div class="fig"><img src="gorseller/robot-arka.jpg" width="1280" height="960" alt="Barış RB V43, arkadan görünüş, numaralı parçalar"><div><h3>Arkadan görünüş</h3>İşaretleme ve durdurma donanımı.<ol><li><span><b>Arka acil durdurma.</b> Robotun arkasından erişilir.</span></li><li><span><b>İşaret boyası.</b> Basınçsız, su bazlı boya haznesi. Şüpheli noktanın gerisine iz bırakır.</span></li><li><span><b>Hava istasyonu.</b> Rüzgâr, yağmur ve sıcaklığı ölçer.</span></li><li><span><b>Tahliye vanası.</b> Batarya gaz çıkarırsa gövdedeki basıncı boşaltmak içindir.</span></li></ol></div></div>
 </section>
+<style>.par{list-style:none;padding:0;margin:14px 0 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:22px 18px}.par img{display:block;width:100%;height:auto;background:#fafafa;border-radius:4px}.par b{display:block;margin-top:8px;font-size:17px}.par small{display:block;font-size:14px;line-height:1.4}@media(max-width:600px){.par{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section class="band"><h2>Robot parçaları</h2><p>27 ana parça, adedi, malzemesi ve bir adedinin kütlesiyle. Kütleler tahminîdir. Görseller aynı ölçekte değildir; vida, rulman ve pim gibi küçük parçalar burada yer almaz.</p><h3>Gövde ve şasi</h3><ul class="par"><li><img src="gorseller/parca/hull.jpg" width="480" height="360" loading="lazy" alt="Gövde"><b>Gövde</b><small>1 adet, 14,8 kg<br>Alüminyum 5083, lazer kesim ve kaynak</small><small>Bataryayı ve elektroniği taşır.</small></li>
+<li><img src="gorseller/parca/cover.jpg" width="480" height="360" loading="lazy" alt="Üst kapak"><b>Üst kapak</b><small>1 adet, 6,2 kg<br>Alüminyum 5083, lazer kesim ve kaynak</small><small>Gövdeyi kapatır, direği ve paneli taşır.</small></li>
+<li><img src="gorseller/parca/side_frame.jpg" width="480" height="360" loading="lazy" alt="Palet şasisi"><b>Palet şasisi</b><small>2 adet, 8,3 kg<br>Alüminyum 6061, kaynaklı</small><small>Tekerlekleri ve motoru gövdeye bağlar.</small></li>
+<li><img src="gorseller/parca/guard_right.jpg" width="480" height="360" loading="lazy" alt="Palet iç koruması"><b>Palet iç koruması</b><small>2 adet, 3,1 kg<br>Alüminyum 5052, lazer kesim</small><small>Hareketli paleti yandan örter.</small></li>
+<li><img src="gorseller/parca/fender.jpg" width="480" height="360" loading="lazy" alt="Çamurluk"><b>Çamurluk</b><small>2 adet, 2,9 kg<br>Alüminyum 5052, bükümlü</small><small>Paletin üstünü örter. Üzerine basmayın.</small></li>
+</ul>
+<h3>Yürüyüş takımı</h3><ul class="par"><li><img src="gorseller/parca/track.jpg" width="480" height="360" loading="lazy" alt="Kauçuk palet"><b>Kauçuk palet</b><small>2 adet, 8,5 kg<br>Hazır parça, 150 mm genişlik</small><small>Yumuşak ve engebeli zeminde ilerletir.</small></li>
+<li><img src="gorseller/parca/motor.jpg" width="480" height="360" loading="lazy" alt="Tahrik motoru"><b>Tahrik motoru</b><small>2 adet, 5 kg<br>Hazır parça, 24 V, 150 W, 60 Nm</small><small>Her paleti ayrı sürer.</small></li>
+<li><img src="gorseller/parca/sprocket.jpg" width="480" height="360" loading="lazy" alt="Cer dişlisi"><b>Cer dişlisi</b><small>2 adet, 1,8 kg<br>Alüminyum 6061, kaynaklı</small><small>Motorun gücünü palete aktarır.</small></li>
+<li><img src="gorseller/parca/idler_wheel.jpg" width="480" height="360" loading="lazy" alt="Gergi tekeri"><b>Gergi tekeri</b><small>4 adet, 1,1 kg<br>PA6 plastik, talaşlı</small><small>Paleti önde gergin tutar.</small></li>
+<li><img src="gorseller/parca/wheel.jpg" width="480" height="360" loading="lazy" alt="Yol makarası"><b>Yol makarası</b><small>20 adet, 0,47 kg<br>PA6 plastik, talaşlı</small><small>Robotun ağırlığını palete yayar.</small></li>
+</ul>
+<h3>Enerji</h3><ul class="par"><li><img src="gorseller/parca/center_panel.jpg" width="480" height="360" loading="lazy" alt="Orta güneş paneli"><b>Orta güneş paneli</b><small>1 adet, 4,6 kg<br>Hazır parça, 95 W, özel ölçü</small><small>Hareket hâlinde de elektrik üretir.</small></li>
+<li><img src="gorseller/parca/wing.jpg" width="480" height="360" loading="lazy" alt="Kanat paneli"><b>Kanat paneli</b><small>2 adet, 2,6 kg<br>Hazır parça, 47 W, özel ölçü</small><small>Dururken açılır, şarjı artırır.</small></li>
+<li><img src="gorseller/parca/battery.jpg" width="480" height="360" loading="lazy" alt="Batarya"><b>Batarya</b><small>1 adet, 12 kg<br>Hazır parça, LiFePO4 25,6 V 50 Ah</small><small>Üretilen elektriği depolar.</small></li>
+<li><img src="gorseller/parca/deck_frame.jpg" width="480" height="360" loading="lazy" alt="Panel çerçevesi"><b>Panel çerçevesi</b><small>1 adet, 2,2 kg<br>Alüminyum 6061, kaynaklı</small><small>Panelleri taşır ve birlikte eğer.</small></li>
+<li><img src="gorseller/parca/actuator_body.jpg" width="480" height="360" loading="lazy" alt="Kaldırma pistonu"><b>Kaldırma pistonu</b><small>1 adet, 1,6 kg<br>Hazır parça, 24 V, 1500 N</small><small>Paneli güneşe doğru eğer.</small></li>
+</ul>
+<h3>Algılama ve işaretleme</h3><ul class="par"><li><img src="gorseller/parca/gamma.jpg" width="480" height="360" loading="lazy" alt="Gama sensörü"><b>Gama sensörü</b><small>1 adet, 1,4 kg<br>Hazır parça, NaI(Tl) ve GM tüp</small><small>Radyasyon doz hızını ölçer.</small></li>
+<li><img src="gorseller/parca/coils.jpg" width="480" height="360" loading="lazy" alt="Metal dedektör bobini"><b>Metal dedektör bobini</b><small>3 adet, 0,5 kg<br>Hazır parça, 220 mm</small><small>Mayın şüphesi için metal arar.</small></li>
+<li><img src="gorseller/parca/sensor_head.jpg" width="480" height="360" loading="lazy" alt="Sensör başlığı"><b>Sensör başlığı</b><small>1 adet, 3,2 kg<br>HDPE plastik, talaşlı</small><small>Bobinleri korur. Metal olmadığı için ölçümü bozmaz.</small></li>
+<li><img src="gorseller/parca/gas_sensor.jpg" width="480" height="360" loading="lazy" alt="Gaz ve parçacık sensörü"><b>Gaz ve parçacık sensörü</b><small>1 adet, 0,7 kg<br>Hazır parça, PID ve elektrokimyasal</small><small>Kimyasal ve biyolojik şüpheyi yoklar.</small></li>
+<li><img src="gorseller/parca/boom.jpg" width="480" height="360" loading="lazy" alt="Sensör kolu"><b>Sensör kolu</b><small>1 adet, 2,5 kg<br>Cam elyaf (GFRP)</small><small>Sensörleri paletlerin önünde taşır.</small></li>
+<li><img src="gorseller/parca/paint_can.jpg" width="480" height="360" loading="lazy" alt="İşaret boyası haznesi"><b>İşaret boyası haznesi</b><small>1 adet, 0,8 kg<br>Hazır parça, 500 ml, su bazlı</small><small>Şüpheli noktanın gerisini boyar.</small></li>
+</ul>
+<h3>Konum, haberleşme ve güvenlik</h3><ul class="par"><li><img src="gorseller/parca/mast.jpg" width="480" height="360" loading="lazy" alt="Sensör direği"><b>Sensör direği</b><small>1 adet, 2,7 kg<br>Alüminyum 6061, kaynaklı</small><small>GPS, kamera ve lambayı yüksekte tutar.</small></li>
+<li><img src="gorseller/parca/gnss.jpg" width="480" height="360" loading="lazy" alt="GPS alıcısı"><b>GPS alıcısı</b><small>2 adet, 0,35 kg<br>Hazır parça, RTK, L1/L2</small><small>Konumu ve yönü verir.</small></li>
+<li><img src="gorseller/parca/camera.jpg" width="480" height="360" loading="lazy" alt="Stereo kamera"><b>Stereo kamera</b><small>1 adet, 0,5 kg<br>Hazır parça, IP66</small><small>Yolu ve derinliği görür.</small></li>
+<li><img src="gorseller/parca/electronics.jpg" width="480" height="360" loading="lazy" alt="Elektronik kutusu"><b>Elektronik kutusu</b><small>1 adet, 3 kg<br>Hazır kutu, IP67</small><small>Bilgisayar, motor sürücü ve haberleşme içindedir.</small></li>
+<li><img src="gorseller/parca/estop.jpg" width="480" height="360" loading="lazy" alt="Acil durdurma düğmesi"><b>Acil durdurma düğmesi</b><small>2 adet, 0,3 kg<br>Hazır parça, IP67</small><small>Biri önde, biri arkadadır.</small></li>
+<li><img src="gorseller/parca/beacon.jpg" width="480" height="360" loading="lazy" alt="Tepe lambası ve siren"><b>Tepe lambası ve siren</b><small>1 adet, 0,4 kg<br>Hazır parça, 95 dB</small><small>Çevredekileri ışık ve sesle uyarır.</small></li>
+</ul>
+</section>
 <style>#sema{min-width:900px;width:100%;height:auto;display:block}#sema .w{stroke:var(--ink);fill:none;stroke-width:2}#sema .b{fill:var(--pale);stroke:var(--ink);stroke-width:2}#sema text{fill:var(--ink);font:600 14px Barlow,sans-serif}#sema .hv{stroke:var(--red);stroke-width:3;fill:none}#sema .hvt{fill:var(--red)}#sema .dot{fill:var(--ink)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;margin-top:24px}.lev{display:grid;gap:3px}.lev div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px;color:#10263a}.lev b{font:700 24px/1.1 "Barlow Condensed",sans-serif}</style>
-<section class="band"><h2>Serpinti alarm devresi</h2><p>Geiger tüpünün her darbesi ESP32'de sayılır. Alarm yerelde çalışır; internet kesilse de siren ve ışıklar sürer.</p>
+<section class="band pale"><h2>Serpinti alarm devresi</h2><p>Geiger tüpünün her darbesi ESP32'de sayılır. Alarm yerelde çalışır; internet kesilse de siren ve ışıklar sürer.</p>
 <div class="scroll"><svg id="sema" viewBox="0 0 1100 600" role="img" aria-label="Alarm devresi şeması"></svg></div>
 <p style="color:var(--red);font-weight:600;margin-top:12px">400 V bölümü çarpar. Enerjiyi kesip kondansatörün boşalmasını bekleyin, bu bölümü yalıtımlı kapakla örtün ve elektrikte deneyimli birine kontrol ettirin.</p>
 <div class="two"><div><h3>Alarm düzeyleri</h3><div class="lev">
@@ -62,7 +96,7 @@ button,select,.file{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 
 <div style="background:#d3c0ea"><b>Arıza</b><span>60 saniye hiç darbe yoksa sarı ve kırmızı sırayla yanar. Temiz sayılmaz.</span></div></div></div>
 <div><h3>Parça listesi</h3><table><tbody id="parca"></tbody></table></div></div></section>
 
-<section class="band pale"><h2>Şüpheli nokta bulunduğunda</h2><p>Robot teşhis koymaz ve hiçbir şeye dokunmaz. Yalnızca şüpheyi işaretler, kararı uzman verir.</p>
+<section class="band"><h2>Şüpheli nokta bulunduğunda</h2><p>Robot teşhis koymaz ve hiçbir şeye dokunmaz. Yalnızca şüpheyi işaretler, kararı uzman verir.</p>
 <div class="scroll"><table style="min-width:640px"><thead><tr><th>Tehlike</th><th>Robotun algıladığı</th><th>Robotun yaptığı</th><th>Göremediği</th></tr></thead><tbody>
 <tr><td><b>Mayın, patlayıcı</b></td><td>Öndeki bobinde metal sinyali, kamerada olağandışı şekil</td><td>Durur, kendi izinden geri çekilir, geride boya işareti bırakır</td><td>Az metalli veya derin mayın. Taranan yol temizlenmiş sayılmaz.</td></tr>
 <tr><td><b>Kimyasal kalıntı</b></td><td>PID ve elektrokimyasal gaz sensöründe artış</td><td>Kareyi ve sekiz komşusunu şüpheli yapar</td><td>Buharlaşmayan kalıntı. Yakıt ve çözücü de yanlış alarm verir.</td></tr>
@@ -70,13 +104,13 @@ button,select,.file{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 
 <p style="margin-top:14px">Şüpheli kayıt kendiliğinden silinmez. Sunucuda uzman adı ve belge numarasıyla kapatılır. Robotun ağırlığı mayını patlatabilir; bilinen mayınlı alana sokulmaz, insanlar uzakta durur.</p></section>
 
 <style>.en{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 36px}.bar{margin:10px 0}.bar i{display:block;height:26px;border-radius:2px}#sure{font:700 clamp(36px,6vw,60px)/1 "Barlow Condensed",sans-serif;display:block}</style>
-<section class="band"><h2>Güneş enerjisiyle günlük çalışma</h2><div class="en"><div>
+<section class="band pale"><h2>Güneş enerjisiyle günlük çalışma</h2><div class="en"><div>
 <label for="pw">Panel gücü <b id="pwY"></b><input type="range" id="pw" min="100" max="400" step="10" value="190"></label>
 <label for="gs">Tam güneş saati <b id="gsY"></b><input type="range" id="gs" min="1" max="8" step="0.5" value="4.5"></label>
 <label for="kg">Robot kütlesi <b id="kgY"></b><input type="range" id="kg" min="40" max="250" step="1" value="156"></label></div>
 <div><span id="sure"></span><p id="sureA"></p><div class="bar" id="bar"></div><p>Hesap: panel verimi 0,65, yumuşak zeminde yuvarlanma direnci 0,15, hız 0,5 m/s, tahrik verimi 0,5, elektronik 40 W. 156 kg, 3B modelin tahminî kütlesidir. Bunlar tahmindir; ilk prototipte ölçülmelidir.</p></div></div></section>
 
-<section class="band pale"><h2>Kaynaklar ve sınırlar</h2><p>Doz eşikleri: <a style="color:var(--link)" href="https://www-pub.iaea.org/MTCD/Publications/PDF/EPR_NPP_OILs_2017_web.pdf">IAEA EPR-NPP-OILs 2017</a>. Tüp değerleri: <a style="color:var(--link)" href="https://mightyohm.com/blog/products/geiger-counter/sbm-20-tube-specs/">SBM-20 özellikleri</a>.</p>
+<section class="band"><h2>Kaynaklar ve sınırlar</h2><p>Doz eşikleri: <a style="color:var(--link)" href="https://www-pub.iaea.org/MTCD/Publications/PDF/EPR_NPP_OILs_2017_web.pdf">IAEA EPR-NPP-OILs 2017</a>. Tüp değerleri: <a style="color:var(--link)" href="https://mightyohm.com/blog/products/geiger-counter/sbm-20-tube-specs/">SBM-20 özellikleri</a>.</p>
 <p>SBM-20 için CPM'den µSv/h'ye çevrim yaklaşıktır; cihaz yetkili laboratuvarda kalibre edilmeden sağlık kararı verilmez. Gama doz hızı, alfa yayan plütonyum gibi kirlilikleri göstermez; toprak örneği gerekir. Gerçek acil durumda AFAD ve Nükleer Düzenleme Kurumu duyurularına uyun, Türkiye'de 112'yi arayın.</p></section>
 </main>
 <script>{
