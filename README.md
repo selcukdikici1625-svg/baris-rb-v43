@@ -220,6 +220,25 @@ Geiger tüpünden geçen ışınım bir darbe üretir. Q1 bu darbeyi ESP32'nin o
 - Gama ölçümü alfa yayan kirliliği göstermez.
 - "Ön aday" yerleşim izni değildir. Karar yetkili kurumundur.
 
+## Mühendislik kontrol tablosu
+
+Tasarımcının üretimden önce tamamlayacağı kontroller. Değerler hesap veya bilgisayar testidir, gerçek parçada ölçülmedi.
+
+| Konu | Modeldeki durum | Karar veya kontrol | Durum |
+|---|---|---|---|
+| Batarya | 25,6 V 50 Ah; ana sigorta, şalter ve kutup kapağı yok | Sigorta değeri, kablo kesiti, kutup yalıtımı | Açık |
+| İtme kuvveti | Yaklaşık 1.240 N, insan algılama yok (hesap) | Tork sınırı, temas kenarı, kablosuz acil stop | Açık |
+| Panel kapanması | Yaklaşık 630 N sıkıştırma (hesap) | Akım sınırı, bakım desteği | Açık |
+| Menteşe ve piston pimleri | Kilitlenmiyor, titreşimle çıkabilir | Daha uzun, kopilyalı pimler | Açık |
+| Ön kol | Motor mili kola kilitli değil, kol yaklaşık 8 kg | Kama veya çapraz cıvata | Açık |
+| Kaldırma | Yaklaşık 156 kg, yük değeri belli halka yok | Kaldırma halkaları, vinç, hafifletme | Açık |
+| Şasi | 6,5 kN dikey ve 1,6 kN yanal yükte güvenlik katsayısı 1,46, hedef 1,3 (bilgisayar testi) | Kaynak ve cıvata hesabı, yorulma | Kısmen denendi |
+| Sensör direği | 550 N yanal yükte güvenlik katsayısı 1,74, hedef 1,3 (bilgisayar testi) | Rüzgâr ve titreşim | Kısmen denendi |
+| Devrilme | Yanda yaklaşık 54°, önde ve arkada 45° (durağan hesap) | Hareket, rüzgâr ve eğim testi | Kısmen hesaplandı |
+| Cıvatalı bağlantılar | Batarya kayışı, motor ve çamurluk cıvataları modelde var | Dayanım ve sıkma torku | Denenmedi |
+| Panel ve kamera vidaları | Delikleri modelde yok | Delik yerleri ve vida ölçüsü | Açık |
+| Sensörler ve alarm yazılımı | Kalibre edilmedi, ESP32'de derlenmedi | Kalibrasyon ve saha testi | Denenmedi |
+
 ## Robotun bilinen güvenlik eksikleri
 
 Yapımdan önce giderilmeli ve yetkin bir mühendise kontrol ettirilmelidir:
