@@ -8,6 +8,22 @@ Robot silahsızdır. Şüpheli mayın, kimyasal veya biyolojik noktayı yalnızc
 
 > **Prototip taslağıdır, üretime hazır değildir.** Hiçbir parçası üretilip denenmedi. İşaretsiz alan güvenli demek değildir; robot mayınları kaçırabilir ve yaklaşık 162,5 kg ağırlığıyla mayını patlatabilir.
 
+## Videolar
+
+Videolar 3B modelden üretilmiş sessiz canlandırmalardır. Robot henüz üretilmedi ve sahada denenmedi. Oynatmak için resme tıklayın.
+
+### Robot nasıl çalışır?
+
+[![Robot nasıl çalışır?](web/video/baris_rb_v43_nasil_calisir.gif)](web/video/baris_rb_v43_nasil_calisir.mp4)
+
+36 saniye. Taşıma, şarj, tarama, işaretleme ve haritaya yayımlama. [MP4 dosyası](web/video/baris_rb_v43_nasil_calisir.mp4)
+
+### 10 aşamada montaj
+
+[![10 aşamada montaj](web/video/baris_rb_v43_montaj.gif)](web/video/baris_rb_v43_montaj.mp4)
+
+42 saniye. Boş gövdeden tamamlanmış robota kadar. [MP4 dosyası](web/video/baris_rb_v43_montaj.mp4)
+
 ## Lisans
 
 Endüstriyel ve ticari kullanımı **yasaktır**. Türkiye Cumhuriyeti kamu kurumları **ücretsiz** kullanabilir. Diğer kullanımlar yazılı izne bağlıdır. Ayrıntı: [LICENSE](LICENSE).
@@ -20,7 +36,7 @@ Görseller 3B tasarım modelinden alındı. Robot henüz üretilmedi.
 
 <img src="web/gorseller/adim-tasi.jpg" width="420" alt="Taşı">
 
-Kanatlar ve sensör kolu katlanır. Yaklaşık 162,5 kg olan robot araca rampayla çıkar.
+Kanatlar ve sensör kolu katlanır. Yaklaşık 162,5 kg olan robot vinçle araca yüklenir.
 
 ### 2. Şarj ol
 
@@ -185,7 +201,7 @@ Bu haritadaki veri **hayalîdir**, gerçek bir yeri göstermez. Her kare 50 metr
 ## Klasörler
 
 - `robot_3b/`: robotun STEP modeli, `parcalar/` içinde üretilecek parçaların çoğu ayrı STEP dosyası olarak
-- `web/`: saha merkezi sayfası, hayalî örnek veriyle
+- `web/`: saha merkezi sayfası (hayalî örnek veriyle), görseller ve videolar
 
 - `alarm_devresi/`: ESP32 yazılımı (Arduino IDE, Arduino-ESP32 3.x, TinyGPSPlus)
 - `sunucu/`: harita sunucusu, yalnız Python 3.9+ ister
