@@ -287,6 +287,6 @@ Geiger tüpünden geçen ışınım bir darbe üretir. Q1 bu darbeyi ESP32'nin o
 
 ## Makale (ön baskı)
 
-Bu proje ile KURT 1625 aynı makalede ele alındı: Selçuk Dikici, *Simulation-Based Design of Unarmed Tracked Robots for Radiation Survey and Hazard Marking in Civil Protection*, 30 Aralık 2026: [PDF, İngilizce](https://github.com/selcukdikici1625-svg/kurt-1625/blob/main/docs/preprint-survey-robots.pdf)
+Bu proje ile KURT 1625 aynı makalede ele alındı: Selçuk Dikici, *Simulation-Based Design of Unarmed Tracked Robots for Radiation Survey and Hazard Marking in Civil Protection*, 30 Aralık 2026: [PDF, İngilizce](https://github.com/selcukdikici1625-svg/kurt-1625/blob/main/docs/preprint-survey-robots.pdf) · DOI: [10.5281/zenodo.25772966](https://doi.org/10.5281/zenodo.25772966)
 
 Hakem değerlendirmesinden geçmemiştir. Claude (Anthropic) desteğiyle hazırlanmıştır.
