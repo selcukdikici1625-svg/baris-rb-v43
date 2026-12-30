@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Barış RB V43 saha merkezi</title>
-<meta name="claude:search" content="Barış RB V43 paletli ölçüm robotunun saha merkezi: iki tanıtım videosu, numaralı robot görselleri ve parça kataloğu, örnek radyasyon haritası, GPS koordinatlı arazi listesi, yıllara göre Cs-137 azalması, serpinti alarm devresinin şeması ve güneş enerjisi hesabı. Kullanıcı kendi CSV ölçümlerini yükleyip listeyi indirebilir. Mavi, sarı ve beyaz harita görünümü. Radyasyon haritası, fallout map.">
+<meta name="description" content="Barış RB V43 paletli ölçüm robotunun saha merkezi: iki tanıtım videosu, numaralı robot görselleri ve parça kataloğu, örnek radyasyon haritası, GPS koordinatlı arazi listesi, yıllara göre Cs-137 azalması, serpinti alarm devresinin şeması ve güneş enerjisi hesabı. Kullanıcı kendi CSV ölçümlerini yükleyip listeyi indirebilir. Mavi, sarı ve beyaz harita görünümü. Radyasyon haritası, fallout map.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#10263a,#e8f1f8);--blue:light-dark(#0a5fa8,#0b4a80);--pale:light-dark(#e2eff9,#132a3d);--line:light-dark(#b9cbd9,#34506a);--yel:#ffd100;--red:light-dark(#b80f28,#ff6b78);--link:light-dark(#0a5fa8,#7cc0f5)}
@@ -161,7 +161,7 @@ function liste(){const v=$("suz").value;$("liste").innerHTML=sah.filter(c=>v==="
 $("suz").innerHTML='<option value="">Tüm sınıflar</option>'+R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");$("suz").onchange=liste;
 $("harita").onclick=e=>{const i=e.target.dataset.i;if(i){sec=sah[i];ciz()}};
 $("yil").oninput=e=>{yil=+e.target.value;$("yilY").textContent=yil;ciz()};
-async function indir(ad,m,t){try{if(!window.claude){const u=URL.createObjectURL(new Blob([m],{type:t})),l=document.createElement("a");l.href=u;l.download=ad;l.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);$("msj").textContent=ad+" hazırlandı.";return}const d=await window.claude.use("downloads");if(!d)throw 0;await d.save({filename:ad,data:new Blob([m],{type:t})});$("msj").textContent=ad+" hazırlandı."}catch(e){$("msj").textContent="Dosya indirilemedi. Listeyi tablodan seçip kopyalayabilirsiniz."}}
+async function indir(ad,m,t){try{const u=URL.createObjectURL(new Blob([m],{type:t})),l=document.createElement("a");l.href=u;l.download=ad;l.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);$("msj").textContent=ad+" hazırlandı."}catch(e){$("msj").textContent="Dosya indirilemedi. Listeyi tablodan seçip kopyalayabilirsiniz."}}
 const NOT=()=>sah.orn?"HAYALÎ ÖRNEK VERİ":"";
 $("csv").onclick=()=>indir("araziler.csv","\ufeffenlem,boylam,sinif,doz,suphe,bekleme_yili,not\n"+sah.map(c=>[c.e.toFixed(6),c.b.toFixed(6),R[sinif(c)][0],doz(c).toFixed(3),c.s,bek(c)??"",NOT()].join()).join("\n"),"text/csv");
 $("geo").onclick=()=>indir("araziler.geojson",JSON.stringify({type:"FeatureCollection",features:sah.map(c=>({type:"Feature",properties:{sinif:R[sinif(c)][0],doz:+doz(c).toFixed(3),suphe:c.s,not:NOT()},geometry:{type:"Point",coordinates:[+c.b.toFixed(6),+c.e.toFixed(6)]}}))}),"application/geo+json");
